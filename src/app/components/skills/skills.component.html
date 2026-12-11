@@ -1,19 +1,39 @@
-<section id="skills" class="section">
-  <div class="section-head" appReveal>
-    <span class="section-tag" data-index="04">Compétences</span>
-    <h2 class="section-title">Boîte à outils <em>data & logiciel</em></h2>
-    <p class="section-subtitle">Du traitement de données climatiques au deep learning, jusqu'à la mise en production d'APIs.</p>
+<section id="skills" class="skills" data-scene="3,0,1">
+  <div class="section skills-top">
+    <div class="s-head">
+      <p class="s-label" appReveal><b>04</b> Compétences</p>
+      <div>
+        <h2 class="s-title" appSplit>Une boîte à outils <span class="serif">data & logiciel.</span></h2>
+      </div>
+    </div>
   </div>
 
-  <div class="skills-grid">
-    <div class="skill-card card" *ngFor="let cat of skillCategories; let i = index" [class.wide]="i < 2"
-         appTilt appReveal revealEffect="zoom" [revealDelay]="(i % 4) * 70">
-      <div class="skill-head depth-1">
-        <span class="skill-icon"><i [class]="cat.icon" aria-hidden="true"></i></span>
-        <h3>{{ cat.category }}</h3>
-      </div>
-      <div class="skill-tags depth-1">
-        <span class="badge" *ngFor="let skill of cat.skills">{{ skill }}</span>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <ng-container *ngFor="let _ of [0, 1]">
+        <span *ngFor="let s of rowA; let i = index" class="m-item" [class.serif]="i % 2 === 1">{{ s }}<em>✦</em></span>
+      </ng-container>
+    </div>
+  </div>
+  <div class="marquee reverse" aria-hidden="true">
+    <div class="track">
+      <ng-container *ngFor="let _ of [0, 1]">
+        <span *ngFor="let s of rowB; let i = index" class="m-item outline" [class.serif]="i % 2 === 0">{{ s }}<em>✦</em></span>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="section skills-grid-wrap">
+    <div class="skills-grid">
+      <div class="cat" *ngFor="let cat of categories; let i = index" appReveal [revealDelay]="(i % 4) * 90">
+        <div class="cat-head">
+          <span class="mono accent">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+          <i [class]="cat.icon" aria-hidden="true"></i>
+        </div>
+        <h3 class="cat-title">{{ cat.category }}</h3>
+        <ul class="cat-list">
+          <li *ngFor="let s of cat.skills">{{ s }}</li>
+        </ul>
       </div>
     </div>
   </div>

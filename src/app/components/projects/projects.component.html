@@ -1,51 +1,88 @@
-<section id="projects" class="section">
-  <div class="section-head head-row">
-    <div appReveal>
-      <span class="section-tag" data-index="03">Projets</span>
-      <h2 class="section-title">Projets & <em>réalisations</em></h2>
-      <p class="section-subtitle">Recherche, deep learning, statistiques et applications logicielles livrées.</p>
+<section id="projects" class="section" data-scene="2,0.32,0.9">
+  <div class="s-head">
+    <p class="s-label" appReveal><b>03</b> Projets</p>
+    <div>
+      <h2 class="s-title" appSplit>Projets <span class="serif">sélectionnés.</span></h2>
+      <p class="s-intro" appReveal [revealDelay]="200">Climat, hydrologie, deep learning et statistique des extrêmes : les sujets sur lesquels je construis ma pratique de data scientist.</p>
     </div>
+  </div>
 
-    <div class="filters" role="tablist" aria-label="Filtrer les projets" appReveal [revealDelay]="100">
-      <button *ngFor="let f of filters" type="button" role="tab" class="filter"
-              [class.active]="active === f.id" [attr.aria-selected]="active === f.id" (click)="setFilter(f.id)">
-        <i [class]="f.icon"></i> {{ f.label }} <span class="count">{{ count(f.id) }}</span>
+  <!-- Featured: stacked sticky cards -->
+  <div class="stack">
+    <article class="feat glass" *ngFor="let p of featured; let i = index" [style.top.px]="110 + i * 22">
+      <div class="feat-text">
+        <div class="feat-top mono">
+          <span class="accent">{{ pad(i + 1) }} / {{ pad(featured.length) }}</span>
+          <span>{{ p.period }}</span>
+        </div>
+        <p class="mono muted">{{ p.category }}</p>
+        <h3 class="feat-title">{{ p.title }}</h3>
+        <p class="feat-ctx"><span class="serif">{{ p.context }}</span></p>
+        <p class="feat-desc">{{ p.description }}</p>
+        <div class="feat-tags">
+          <span class="tag" *ngFor="let t of p.technologies">{{ t }}</span>
+        </div>
+      </div>
+
+      <figure class="feat-visual" *ngIf="visuals[i] as v" appReveal revealEffect="zoom" appTilt [tiltMax]="6" data-cursor="Data">
+        <svg viewBox="0 0 400 240" preserveAspectRatio="none" role="img" [attr.aria-label]="v.caption">
+          <!-- axes grid -->
+          <g class="grid-lines">
+            <line *ngFor="let y of [60, 120, 180]" x1="0" x2="400" [attr.y1]="y" [attr.y2]="y" />
+          </g>
+          <ng-container *ngIf="v.lines">
+            <path *ngFor="let l of v.lines; let j = index" [attr.d]="l.d" [attr.stroke]="l.color" class="vline" [style.animation-delay.ms]="j * 250" />
+          </ng-container>
+          <ng-container *ngIf="v.cells">
+            <rect *ngFor="let c of v.cells" [attr.x]="c.x * 25 + 1" [attr.y]="c.y * 26 + 2" width="23" height="24" rx="3" [attr.fill]="c.c" />
+          </ng-container>
+        </svg>
+        <figcaption>
+          <span class="mono">{{ v.caption }}</span>
+          <span class="legend" *ngIf="v.lines">
+            <span *ngFor="let l of v.lines" class="mono"><i [style.background]="l.color"></i>{{ l.label }}</span>
+          </span>
+        </figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <!-- Index of all other projects -->
+  <div class="index-head">
+    <h3 class="index-title" appSplit>Tous les <span class="serif">projets</span></h3>
+    <div class="filters" role="tablist" aria-label="Filtrer les projets" appReveal>
+      <button *ngFor="let f of filters" type="button" role="tab" class="filter" [class.active]="active === f.id"
+              [attr.aria-selected]="active === f.id" (click)="setFilter(f.id)">
+        {{ f.label }}<sup>{{ count(f.id) }}</sup>
       </button>
     </div>
   </div>
 
-  <div class="projects-grid">
-    <article class="project-card card" *ngFor="let project of visible; let i = index; trackBy: trackByTitle"
-             [class.featured]="project.featured" appTilt appReveal revealEffect="flip" [revealDelay]="(i % 3) * 80">
-      <div class="project-thumb" [class.data]="project.kind === 'data'">
-        <span class="thumb-grid" aria-hidden="true"></span>
-        <span class="thumb-icon depth-2"><i [class]="icon(project)"></i></span>
-        <span class="thumb-kind depth-1">{{ project.kind === 'data' ? 'Data & IA' : 'Dev' }}</span>
-        <span class="thumb-star depth-1" *ngIf="project.featured"><i class="fa-solid fa-star"></i> À la une</span>
-      </div>
-
-      <div class="project-body">
-        <span class="project-category">{{ project.category }}</span>
-        <h3 class="project-title">{{ project.title }}</h3>
-        <p class="project-context">{{ project.context }}<span *ngIf="project.period"> · {{ project.period }}</span></p>
-        <p class="project-desc">{{ project.description }}</p>
-
-        <div class="project-tech">
-          <span class="badge" *ngFor="let tech of project.technologies">{{ tech }}</span>
+  <ol class="index">
+    <li class="row" *ngFor="let p of list; let i = index; trackBy: trackByTitle" [class.open]="open === i">
+      <button type="button" class="row-head" (click)="toggle(i)" [attr.aria-expanded]="open === i" data-cursor="Lire">
+        <span class="mono row-num">{{ pad(i + 1) }}</span>
+        <span class="row-title">{{ p.title }}</span>
+        <span class="mono row-cat">{{ p.category }}</span>
+        <span class="row-arrow" aria-hidden="true">↘</span>
+      </button>
+      <div class="row-panel">
+        <div class="row-inner">
+          <div class="row-body">
+            <p class="mono muted">{{ p.context }}<span *ngIf="p.period"> · {{ p.period }}</span></p>
+            <p class="row-desc">{{ p.description }}</p>
+            <div class="row-foot">
+              <div class="feat-tags">
+                <span class="tag" *ngFor="let t of p.technologies">{{ t }}</span>
+              </div>
+              <div class="row-links">
+                <a class="btn btn-line btn-sm" *ngIf="p.githubUrl" [href]="p.githubUrl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+                <a class="btn btn-line btn-sm" *ngIf="p.demoUrl" [href]="p.demoUrl" target="_blank" rel="noopener">Démo ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="project-links" *ngIf="project.githubUrl || project.demoUrl">
-          <a class="btn btn-ghost btn-sm" *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
-          <a class="btn btn-ghost btn-sm" *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
-        </div>
       </div>
-    </article>
-  </div>
-
-  <div class="more" *ngIf="filtered.length > pageSize">
-    <button type="button" class="btn btn-ghost" (click)="expanded = !expanded" [attr.aria-expanded]="expanded">
-      <ng-container *ngIf="!expanded">Voir les {{ filtered.length - pageSize }} autres projets <i class="fa-solid fa-chevron-down"></i></ng-container>
-      <ng-container *ngIf="expanded">Réduire <i class="fa-solid fa-chevron-up"></i></ng-container>
-    </button>
-  </div>
+    </li>
+  </ol>
 </section>

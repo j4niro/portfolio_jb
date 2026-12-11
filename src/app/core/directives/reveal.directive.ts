@@ -1,6 +1,6 @@
 import { AfterViewInit, Directive, ElementRef, Input, OnDestroy } from '@angular/core';
 
-export type RevealEffect = 'up' | 'flip' | 'zoom' | 'left' | 'right';
+export type RevealEffect = 'up' | 'flip' | 'zoom' | 'left' | 'right' | 'clip';
 
 /**
  * Reveals an element in 3D when it scrolls into view.

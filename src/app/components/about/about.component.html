@@ -1,20 +1,28 @@
-<section id="about" class="section about">
-  <div class="section-head" appReveal>
-    <span class="section-tag" data-index="01">À propos</span>
-    <h2 class="section-title">Entre ingénierie logicielle<br>et <em>machine learning</em></h2>
+<section id="about" class="section about" data-scene="1,0,1">
+  <div class="s-head">
+    <p class="s-label" appReveal><b>01</b> À propos</p>
+    <div>
+      <h2 class="s-title" appSplit>Des données réelles aux modèles <span class="serif">en production.</span></h2>
+    </div>
   </div>
+
+  <p class="statement" appScrollWords>{{ profile.statement }}</p>
 
   <div class="about-grid">
-    <p class="about-text" appReveal revealEffect="left" [revealDelay]="100">{{ profile.about }}</p>
+    <p class="about-text" appReveal>{{ profile.about }}</p>
 
-    <ul class="about-highlights">
-      <li class="highlight-item card" *ngFor="let item of highlights; let i = index" appTilt appReveal revealEffect="right" [revealDelay]="150 + i * 80">
-        <span class="highlight-icon depth-1"><i [class]="item.icon" aria-hidden="true"></i></span>
-        <div class="depth-1">
-          <p class="highlight-label">{{ item.label }}</p>
-          <p class="highlight-value">{{ item.value }}</p>
-        </div>
-      </li>
-    </ul>
+    <dl class="facts">
+      <div class="fact" *ngFor="let f of facts; let i = index" appReveal [revealDelay]="i * 80">
+        <dt class="mono">{{ f.label }}</dt>
+        <dd>{{ f.value }}</dd>
+      </div>
+    </dl>
   </div>
+
+  <dl class="stats">
+    <div class="stat" *ngFor="let s of profile.stats; let i = index" appReveal revealEffect="clip" [revealDelay]="i * 100">
+      <dt>{{ s.value }}</dt>
+      <dd>{{ s.label }}</dd>
+    </div>
+  </dl>
 </section>

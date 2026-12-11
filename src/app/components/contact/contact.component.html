@@ -1,75 +1,66 @@
-<section id="contact" class="section">
-  <div class="section-head" appReveal>
-    <span class="section-tag" data-index="09">Contact</span>
-    <h2 class="section-title">Construisons ensemble<br>votre prochain <em>modèle</em></h2>
-    <p class="section-subtitle">
-      Je recherche un stage de fin d'études en Data Science de 6 mois, à partir d'avril 2027.
-      Une offre, une question ? Écrivez-moi, je réponds rapidement.
+<section id="contact" class="section contact" data-scene="4,0,1">
+  <p class="s-label" appReveal><b>07</b> Contact</p>
+
+  <h2 class="big" aria-label="Parlons data.">
+    <span class="line" appSplit>Parlons</span>
+    <span class="line indent" appSplit [splitDelay]="150"><span class="serif">data</span><span class="accent">.</span></span>
+  </h2>
+
+  <div class="contact-lead" appReveal>
+    <p>
+      Je recherche un <strong>stage de fin d'études en Data Science</strong> de 6 mois, à partir d'avril 2027.
+      Une offre, un sujet, une question ? Je réponds rapidement.
     </p>
+    <a class="mail" [href]="profile.socials.email" data-cursor="Écrire">
+      <span>{{ profile.email }}</span>
+      <span class="mail-arrow" aria-hidden="true">↗</span>
+    </a>
   </div>
 
   <div class="contact-grid">
-    <div class="contact-info" appReveal revealEffect="left" [revealDelay]="100">
-      <div class="info-item">
-        <span class="info-icon"><i class="fa-solid fa-envelope"></i></span>
-        <div>
-          <p class="info-label">Email</p>
-          <a [href]="profile.socials.email">{{ profile.email }}</a>
-        </div>
+    <dl class="info" appReveal revealEffect="left">
+      <div>
+        <dt class="mono">Téléphone</dt>
+        <dd><a class="link" [href]="'tel:' + profile.phone.split(' ').join('')">{{ profile.phone }}</a></dd>
       </div>
-
-      <div class="info-item">
-        <span class="info-icon"><i class="fa-solid fa-phone"></i></span>
-        <div>
-          <p class="info-label">Téléphone</p>
-          <a [href]="'tel:' + profile.phone.split(' ').join('')">{{ profile.phone }}</a>
-        </div>
+      <div>
+        <dt class="mono">Localisation</dt>
+        <dd>{{ profile.location }}</dd>
       </div>
-
-      <div class="info-item">
-        <span class="info-icon"><i class="fa-solid fa-location-dot"></i></span>
-        <div>
-          <p class="info-label">Localisation</p>
-          <p>{{ profile.location }}</p>
-        </div>
+      <div>
+        <dt class="mono">Réseaux</dt>
+        <dd class="socials">
+          <a class="link" *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="link" *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener">GitHub ↗</a>
+        </dd>
       </div>
-
-      <div class="info-item">
-        <span class="info-icon"><i class="fa-solid fa-link"></i></span>
-        <div>
-          <p class="info-label">Réseaux</p>
-          <div class="info-links">
-            <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-            <span *ngIf="!profile.socials.github && !profile.socials.linkedin" class="placeholder">— à compléter —</span>
-          </div>
-        </div>
+      <div>
+        <dt class="mono">CV</dt>
+        <dd><a class="btn btn-solid btn-sm" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener" appMagnetic>Télécharger le CV ↓</a></dd>
       </div>
+    </dl>
 
-      <a class="btn btn-primary cv-btn" href="/assets/cv/{{ profile.cvFile }}" download><i class="fa-solid fa-download"></i> Télécharger mon CV</a>
-    </div>
-
-    <form class="contact-form card" [formGroup]="form" (ngSubmit)="onSubmit()" appReveal revealEffect="right" [revealDelay]="200" novalidate>
-      <label>
-        Nom
-        <input type="text" formControlName="name" placeholder="Votre nom" autocomplete="name" />
+    <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" appReveal revealEffect="right" novalidate>
+      <div class="field" [class.invalid]="form.get('name')?.invalid && form.get('name')?.touched">
+        <input id="c-name" type="text" formControlName="name" placeholder=" " autocomplete="name" />
+        <label for="c-name">Votre nom</label>
         <span class="error" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">Champ requis</span>
-      </label>
+      </div>
 
-      <label>
-        Email
-        <input type="email" formControlName="email" placeholder="vous@exemple.com" autocomplete="email" />
+      <div class="field" [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched">
+        <input id="c-email" type="email" formControlName="email" placeholder=" " autocomplete="email" />
+        <label for="c-email">Votre email</label>
         <span class="error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">Email invalide</span>
-      </label>
+      </div>
 
-      <label>
-        Message
-        <textarea rows="5" formControlName="message" placeholder="Parlez-moi de votre équipe et du sujet de stage…"></textarea>
+      <div class="field" [class.invalid]="form.get('message')?.invalid && form.get('message')?.touched">
+        <textarea id="c-msg" rows="4" formControlName="message" placeholder=" "></textarea>
+        <label for="c-msg">Votre message (équipe, sujet, dates…)</label>
         <span class="error" *ngIf="form.get('message')?.invalid && form.get('message')?.touched">Champ requis</span>
-      </label>
+      </div>
 
-      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Envoyer le message</button>
-      <p class="form-note" *ngIf="submitted">Votre client mail va s'ouvrir pour finaliser l'envoi. Merci !</p>
+      <button type="submit" class="btn btn-solid" appMagnetic>Envoyer le message →</button>
+      <p class="note mono" *ngIf="submitted">Votre client mail s'ouvre pour finaliser l'envoi. Merci !</p>
     </form>
   </div>
 </section>

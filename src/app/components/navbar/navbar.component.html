@@ -1,31 +1,51 @@
-<header class="nav-wrap" [class.scrolled]="scrolled">
-  <nav class="nav-pill" aria-label="Navigation principale">
-    <a href="#hero" class="nav-brand" (click)="closeMenu()">
-      <span class="brand-mark">JB</span>
-      <span class="brand-name">{{ profile.displayName }}</span>
+<header class="bar" [class.scrolled]="scrolled" [class.hidden]="hidden" [class.menu-open]="menuOpen">
+  <a href="#hero" class="brand" (click)="closeMenu()" aria-label="Retour à l'accueil">
+    <span class="brand-mark">JB</span>
+    <span class="brand-text">Junior Bini<span class="brand-sub">Data Science · ML</span></span>
+  </a>
+
+  <nav class="links" aria-label="Navigation principale">
+    <a *ngFor="let link of links; let i = index" [href]="'#' + link.id" [class.active]="active === link.id"
+       [attr.aria-current]="active === link.id ? 'true' : null">
+      <span class="idx">{{ pad(i + 1) }}</span>{{ link.label }}
     </a>
-
-    <ul class="nav-links">
-      <li *ngFor="let link of links">
-        <a [href]="'#' + link.id" [class.active]="active === link.id" [attr.aria-current]="active === link.id ? 'true' : null">{{ link.label }}</a>
-      </li>
-    </ul>
-
-    <div class="nav-actions">
-      <a class="nav-icon" *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a class="nav-icon" *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a class="btn btn-primary btn-sm nav-cv" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV</a>
-    </div>
-
-    <button class="nav-burger" [class.open]="menuOpen" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
 
-  <div id="mobile-menu" class="nav-mobile" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
-    <a *ngFor="let link of links; let i = index" [href]="'#' + link.id" (click)="closeMenu()" [class.active]="active === link.id" [style.transition-delay.ms]="menuOpen ? 60 + i * 40 : 0" [attr.tabindex]="menuOpen ? 0 : -1">
-      <span class="m-index">0{{ i + 1 }}</span>{{ link.label }}
-    </a>
-    <a class="btn btn-primary" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener" [attr.tabindex]="menuOpen ? 0 : -1"><i class="fa-solid fa-file-arrow-down"></i> Télécharger le CV</a>
+  <div class="right">
+    <span class="status"><span class="live-dot"></span> Dispo · avril 2027</span>
+    <button type="button" class="menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="menu">
+      <span class="menu-txt">{{ menuOpen ? 'Fermer' : 'Menu' }}</span>
+      <span class="menu-icon" [class.open]="menuOpen"><span></span><span></span></span>
+    </button>
   </div>
 </header>
+
+<div id="menu" class="menu" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+  <nav class="menu-links">
+    <a *ngFor="let link of links; let i = index" [href]="'#' + link.id" (click)="closeMenu()"
+       [class.active]="active === link.id" [style.--i]="i" [attr.tabindex]="menuOpen ? 0 : -1">
+      <span class="idx">{{ pad(i + 1) }}</span>
+      <span class="mtxt">{{ link.label }}</span>
+    </a>
+  </nav>
+  <div class="menu-foot">
+    <a class="link" [href]="profile.socials.email" [attr.tabindex]="menuOpen ? 0 : -1">{{ profile.email }}</a>
+    <div class="menu-socials">
+      <a class="link" [href]="profile.socials.linkedin" target="_blank" rel="noopener" [attr.tabindex]="menuOpen ? 0 : -1">LinkedIn</a>
+      <a class="link" [href]="profile.socials.github" target="_blank" rel="noopener" [attr.tabindex]="menuOpen ? 0 : -1">GitHub</a>
+      <a class="link" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener" [attr.tabindex]="menuOpen ? 0 : -1">CV</a>
+    </div>
+  </div>
+</div>
+
+<!-- Persistent HUD -->
+<div class="hud hud-left mono" aria-hidden="true">
+  <span class="hud-count">{{ pad(activeIndex + 1) }}<span class="faint"> / {{ pad(links.length) }}</span></span>
+  <span class="hud-line"><span [style.transform]="'scaleX(' + (activeIndex + 1) / links.length + ')'"></span></span>
+  <span>{{ activeLabel }}</span>
+</div>
+<div class="hud hud-right mono" aria-hidden="true">
+  <span>{{ profile.coords.brest }}</span>
+  <span class="faint">·</span>
+  <span>Brest {{ time }}</span>
+</div>

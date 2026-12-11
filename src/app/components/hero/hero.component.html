@@ -1,48 +1,42 @@
-<section id="hero" class="hero">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <a href="#contact" class="hero-status" appReveal>
-        <span class="pulse-dot"></span>
-        <span>Disponible · {{ profile.availability }}</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
+<section id="hero" class="hero" data-scene="0,0.42,1">
+  <div class="hero-top">
+    <p class="mono muted" appReveal [revealDelay]="100">Portfolio · Édition 2026</p>
+    <p class="mono muted right" appReveal [revealDelay]="200">{{ profile.firstName }} {{ profile.lastName }}</p>
+  </div>
 
-      <h1 class="hero-name" appReveal [revealDelay]="80">
-        <span class="line">{{ profile.firstName }}</span>
-        <span class="line accent">{{ profile.lastName }}</span>
-      </h1>
+  <h1 class="hero-name" aria-label="Junior Bini">
+    <span class="row" appSplit [splitDelay]="100">Junior</span>
+    <span class="row indent" appSplit [splitDelay]="250"><span class="serif">Bini</span><span class="dot">.</span></span>
+  </h1>
 
-      <p class="hero-title" appReveal [revealDelay]="160">{{ profile.title }}</p>
-
-      <p class="hero-summary" appReveal [revealDelay]="240">{{ profile.summary }}</p>
-
-      <div class="hero-actions" appReveal [revealDelay]="320">
-        <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-cube"></i> Voir mes projets</a>
-        <a class="btn btn-ghost" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (PDF)</a>
-      </div>
-
-      <div class="hero-meta" appReveal [revealDelay]="400">
-        <span><i class="fa-solid fa-location-dot"></i> {{ profile.location }}</span>
-        <a [href]="profile.socials.email"><i class="fa-solid fa-envelope"></i> {{ profile.email }}</a>
-        <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      </div>
+  <div class="hero-grid">
+    <div class="hero-role" appReveal [revealDelay]="500">
+      <p class="mono accent">Élève ingénieur · IMT Atlantique</p>
+      <p class="role-text">Data Science <span class="serif">&</span> Machine Learning</p>
     </div>
 
-    <div class="hero-visual" appReveal revealEffect="zoom" [revealDelay]="200">
-      <app-hero-orb></app-hero-orb>
-      <span class="chip" *ngFor="let chip of chips" [ngClass]="chip.pos"><i [class]="chip.icon"></i> {{ chip.label }}</span>
+    <div class="hero-pitch" appReveal [revealDelay]="650">
+      <p>{{ profile.summary }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#projects" appMagnetic>Voir mes projets <i class="fa-solid fa-arrow-down"></i></a>
+        <a class="btn btn-line" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener" appMagnetic>CV · PDF <span class="arr">↗</span></a>
+      </div>
     </div>
   </div>
 
-  <dl class="hero-stats" appReveal [revealDelay]="450">
-    <div class="stat" *ngFor="let stat of profile.stats">
-      <dt>{{ stat.value }}</dt>
-      <dd>{{ stat.label }}</dd>
-    </div>
-  </dl>
+  <div class="hero-foot" appReveal [revealDelay]="800">
+    <a href="#contact" class="avail">
+      <span class="live-dot"></span>
+      <span>{{ profile.tagline }}</span>
+    </a>
+    <a href="#about" class="scroll-cue mono" aria-label="Défiler">
+      <span>Défiler</span>
+      <span class="scroll-line"></span>
+    </a>
+  </div>
 
-  <a href="#about" class="scroll-cue" aria-label="Défiler vers la suite">
-    <span class="mouse"><span class="wheel"></span></span>
-  </a>
+  <p class="globe-caption mono" appReveal [revealDelay]="1100" aria-hidden="true">
+    <span class="heat">●</span> Abidjan 5.36° N · <span class="accent">●</span> Brest 48.39° N<br>
+    <span class="muted">même méridien, ~4° O</span>
+  </p>
 </section>

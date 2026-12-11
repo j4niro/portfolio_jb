@@ -25,11 +25,14 @@ export const PROFILE = {
   about:
     'Élève ingénieur à IMT Atlantique (spécialité Mathematical & Computational Engineering, parcours Image et Apprentissage), en double diplôme avec l\'ESATIC, je combine un solide socle en ingénierie logicielle avec la modélisation statistique et le deep learning. Je travaille actuellement sur un projet de recherche avec le RIKEN (Japon) pour prédire l\'évolution des débits des rivières bretonnes d\'ici 2100, à partir de projections climatiques CMIP6 et de réanalyses ERA5. Mes expériences chez Bridge Bank Group, à l\'IFREMER et chez Orange Digital Academy m\'ont appris à livrer des outils fiables, utilisés sur des données réelles. Je cherche aujourd\'hui un stage de fin d\'études pour concevoir des modèles d\'IA et les amener jusqu\'en production.',
   cvFile: 'JuniorBINI_CV_DS.pdf',
+  statement:
+    'Je transforme des données réelles (climat, rivières, océans) en modèles d\'apprentissage fiables, et je les amène jusqu\'en production avec la rigueur d\'un ingénieur logiciel.',
+  coords: { brest: '48.39° N · 4.49° W', abidjan: '5.36° N · 4.01° W' },
   stats: [
-    { value: '3', label: 'expériences pro' },
-    { value: '12+', label: 'projets réalisés' },
-    { value: '2', label: 'diplômes en cours' },
-    { value: '2', label: 'podiums hackathon' }
+    { value: '4', label: 'expériences pro & recherche' },
+    { value: '15', label: 'projets réalisés' },
+    { value: '2', label: 'diplômes · IMT Atlantique & ESATIC' },
+    { value: '2', label: 'podiums en hackathon' }
   ],
   socials: {
     github: 'https://github.com/j4niro',
@@ -45,8 +48,8 @@ export const EDUCATION: EducationItem[] = [
     school: 'IMT Atlantique',
     location: 'Brest, France',
     details: [
-      'Spécialisation 2025–26 : Développement Collaboratif de Logiciels',
-      'Spécialisation 2026–27 : Mathematical & Computational Engineering, parcours Image et Apprentissage',
+      'Spécialisation 2025-26 : Développement Collaboratif de Logiciels',
+      'Spécialisation 2026-27 : Mathematical & Computational Engineering, parcours Image et Apprentissage',
       'Cours suivis : Machine Learning · Deep Learning · Stochastic Modelling and Analysis · Numerical Methods'
     ]
   },
@@ -306,12 +309,12 @@ export const PROJECTS: ProjectItem[] = [
   }
 ];
 
-// No demo videos were supplied yet — placeholders are left intentionally
+// No demo videos were supplied yet, placeholders are left intentionally
 // so real recordings/links can be dropped in later without touching the template.
 export const PROJECT_VIDEOS: ProjectVideo[] = [
   {
     title: 'Application de test de performance des API internes critiques',
-    description: 'Démonstration de l\'outil de test de performance et de sécurité des API — Bridge Bank Group.',
+    description: 'Démonstration de l\'outil de test de performance et de sécurité des API chez Bridge Bank Group.',
     technologies: ['Angular', 'FastAPI'],
     thumbnailPlaceholder: 'BBG',
     videoUrl: '/assets/videos/vid_apitester.mp4'
@@ -408,7 +411,7 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: 'ICDL',
     domain: 'Outils bureautiques',
     skills: ['Word', 'Excel', 'PowerPoint'],
-    result: 'Certification ICDL validée — création de documents et présentations professionnels'
+    result: 'Certification ICDL validée (création de documents et présentations professionnels)'
   }
 ];
 
@@ -416,10 +419,10 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     title: '2ᵉ place - Hackathon African Digital Week',
     event: 'IA citoyenne : Services publics intelligents et accessibles',
-    period: '30 — 31 mai 2026',
+    period: '30-31 mai 2026',
     description:
       'Conception et configuration d\'un chatbot basé sur un modèle existant, adapté pour répondre aux besoins des citoyens.',
-    result: 'Chatbot fonctionnel présenté devant le jury — Lauréat de la 2ᵉ place du hackathon.'
+    result: 'Chatbot fonctionnel présenté devant le jury, lauréat de la 2ᵉ place du hackathon.'
   },
   {
     title: '2ᵉ place - Technovore Hackathon',
@@ -427,7 +430,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     period: '',
     description:
       'Création d\'un chatbot via un outil no-code, définition du scénario de conversation et des parcours utilisateurs, intégration de boutons et messages automatiques dans Messenger.',
-    result: 'Chatbot fonctionnel présenté au jury — obtention de la 2ᵉ place du hackathon.'
+    result: 'Chatbot fonctionnel présenté au jury, avec la 2ᵉ place du hackathon.'
   },
   {
     title: 'Secrétaire Générale du Club Informatique',
