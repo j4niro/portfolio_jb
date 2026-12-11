@@ -1,6 +1,9 @@
 .timeline {
   display: flex;
   flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .timeline-item {
@@ -33,23 +36,26 @@
 
 .timeline-card {
   padding: 26px 30px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   width: 100%;
+
+  @media (max-width: 640px) {
+    padding: 22px;
+  }
 }
 
 .timeline-period {
   display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent-teal);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   margin-bottom: 10px;
 }
 
 .timeline-degree {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
 }
@@ -59,6 +65,11 @@
   color: var(--accent-soft);
   font-weight: 500;
   font-size: 0.92rem;
+
+  i {
+    margin-right: 6px;
+    font-size: 0.85rem;
+  }
 }
 
 .timeline-details {

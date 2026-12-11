@@ -1,18 +1,18 @@
 <section id="achievements" class="section">
-  <div appReveal>
-    <span class="section-tag">Distinctions</span>
-    <h2 class="section-title">Achievements & Hackathons</h2>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="08">Distinctions</span>
+    <h2 class="section-title">Hackathons & <em>engagements</em></h2>
     <p class="section-subtitle">Compétitions, engagements associatifs et distinctions obtenues au fil de mon parcours.</p>
   </div>
 
   <div class="ach-grid">
-    <div class="ach-card card" *ngFor="let ach of achievements; let i = index" appReveal [revealDelay]="(i % 3) * 90">
-      <span class="ach-trophy">🏆</span>
-      <h3>{{ ach.title }}</h3>
+    <div class="ach-card card" *ngFor="let ach of achievements; let i = index" appTilt appReveal revealEffect="flip" [revealDelay]="(i % 3) * 90">
+      <span class="ach-trophy depth-2"><i [class]="ach.title.includes('place') ? 'fa-solid fa-trophy' : 'fa-solid fa-users'" aria-hidden="true"></i></span>
+      <h3 class="depth-1">{{ ach.title }}</h3>
       <p class="ach-event">{{ ach.event }}</p>
       <p class="ach-period" *ngIf="ach.period">{{ ach.period }}</p>
       <p class="ach-desc">{{ ach.description }}</p>
-      <p class="ach-result">{{ ach.result }}</p>
+      <p class="ach-result"><i class="fa-solid fa-check"></i> {{ ach.result }}</p>
     </div>
   </div>
 </section>

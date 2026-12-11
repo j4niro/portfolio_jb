@@ -1,64 +1,71 @@
 .about-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 50px;
-  margin-top: 20px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: start;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 }
 
 .about-text {
   color: var(--text-secondary);
-  font-size: 1.08rem;
-  line-height: 1.85;
+  font-size: 1.1rem;
+  line-height: 1.9;
+
+  &::first-letter {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.2rem;
+    float: left;
+    line-height: 0.9;
+    margin: 6px 12px 0 0;
+    color: var(--accent-soft);
+  }
 }
 
 .about-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .highlight-item {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  padding: 16px 18px;
   border-radius: var(--radius-md);
-  padding: 18px 20px;
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-
-.highlight-item:hover {
-  border-color: var(--border-hover);
-  transform: translateX(4px);
 }
 
 .highlight-icon {
-  font-size: 1.15rem;
-  color: var(--text-primary);
-  width: 44px;
-  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.16));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--accent-teal);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(45, 217, 194, 0.12));
+  border: 1px solid rgba(167, 139, 250, 0.25);
 }
 
 .highlight-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
 }
 
 .highlight-value {
-  font-size: 0.95rem;
-  font-weight: 600;
+  margin-top: 3px;
+  font-size: 0.94rem;
+  font-weight: 500;
   color: var(--text-primary);
-  margin-top: 2px;
+  line-height: 1.45;
 }

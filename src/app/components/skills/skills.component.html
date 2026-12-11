@@ -1,17 +1,18 @@
 <section id="skills" class="section">
-  <div appReveal>
-    <span class="section-tag">Compétences</span>
-    <h2 class="section-title">Boîte à outils technique</h2>
-    <p class="section-subtitle">Un socle fullstack complet, du front au back, en passant par la donnée et les outils DevOps.</p>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="04">Compétences</span>
+    <h2 class="section-title">Boîte à outils <em>data & logiciel</em></h2>
+    <p class="section-subtitle">Du traitement de données climatiques au deep learning, jusqu'à la mise en production d'APIs.</p>
   </div>
 
   <div class="skills-grid">
-    <div class="skill-card card" *ngFor="let cat of skillCategories; let i = index" appReveal [revealDelay]="(i % 4) * 80">
-      <div class="skill-head">
-        <span class="skill-icon">{{ cat.icon }}</span>
+    <div class="skill-card card" *ngFor="let cat of skillCategories; let i = index" [class.wide]="i < 2"
+         appTilt appReveal revealEffect="zoom" [revealDelay]="(i % 4) * 70">
+      <div class="skill-head depth-1">
+        <span class="skill-icon"><i [class]="cat.icon" aria-hidden="true"></i></span>
         <h3>{{ cat.category }}</h3>
       </div>
-      <div class="skill-tags">
+      <div class="skill-tags depth-1">
         <span class="badge" *ngFor="let skill of cat.skills">{{ skill }}</span>
       </div>
     </div>

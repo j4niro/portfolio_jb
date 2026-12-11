@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
@@ -11,11 +11,13 @@ import { CertificationsComponent } from './components/certifications/certificati
 import { AchievementsComponent } from './components/achievements/achievements.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { SceneBackgroundComponent } from './components/scene-background/scene-background.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    SceneBackgroundComponent,
     NavbarComponent,
     HeroComponent,
     AboutComponent,
@@ -33,5 +35,11 @@ import { FooterComponent } from './components/footer/footer.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'portfolio';
+  progress = 0;
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+  }
 }

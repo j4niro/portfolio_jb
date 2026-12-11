@@ -8,22 +8,29 @@ import {
   SkillCategory
 } from '../models/portfolio.models';
 
-export const  PROFILE = {
+export const PROFILE = {
   firstName: 'Roland Junior Désiré',
   lastName: 'BINI',
   displayName: 'Junior Bini',
-  title: 'Développeur Fullstack, Data Scientist Junior & Élève Ingénieur',
-  tagline: 'Recherche d\'une alternance en Data Science de 12 mois, à partir de septembre 2026',
+  title: 'Élève ingénieur · Data Science & Machine Learning',
+  tagline: 'Recherche d\'un stage de fin d\'études en Data Science · 6 mois · à partir d\'avril 2027',
+  availability: 'Stage PFE · avril 2027',
   location: 'Brest, France',
   phone: '+33 7 62 69 31 77',
   email: 'kouassi.bini@imt-atlantique.net',
   photo: '',
   drivingLicense: 'Permis B',
   summary:
-    'Élève ingénieur à IMT Atlantique en spécialité Mathematical & Computational Engineering, avec un solide background en développement logiciel et des compétences en data science, traitement et analyse de données et machine learning. Fort de plusieurs projets en développement fullstack (Angular, React, FastAPI, Node.js) et d\'une solide base en programmation, je souhaite aujourd\'hui m\'orienter vers la Data Science. Je recherche une alternance qui me permettra d\'approfondir mes compétences en modélisation, IA appliquée et valorisation des données au sein d\'une équipe innovante.',
+    'Élève ingénieur à IMT Atlantique en spécialité Mathematical & Computational Engineering, au profil hybride alliant ingénierie logicielle et machine learning. Je recherche un stage pour concevoir et mettre en production des modèles d\'IA sur des données réelles.',
   about:
-    'Élève ingénieur à IMT Atlantique en spécialité Mathematical & Computational Engineering, en double diplôme avec l\'ESATIC, je mets à profit un solide socle en développement logiciel pour me spécialiser en Data Science, Machine Learning et Intelligence Artificielle. Mes expériences chez Orange Digital Academy, Bridge Bank Group et IFREMER m\'ont permis de concevoir des applications, développer des API et exploiter des données sur des projets concrets. Aujourd\'hui, je souhaite mettre mes compétences en mathématiques appliquées, analyse de données et IA au service de projets innovants, capables de transformer les données en solutions à fort impact.',
-  cvFile: 'cv_sfe_ds (1).pdf',
+    'Élève ingénieur à IMT Atlantique (spécialité Mathematical & Computational Engineering, parcours Image et Apprentissage), en double diplôme avec l\'ESATIC, je combine un solide socle en ingénierie logicielle avec la modélisation statistique et le deep learning. Je travaille actuellement sur un projet de recherche avec le RIKEN (Japon) pour prédire l\'évolution des débits des rivières bretonnes d\'ici 2100, à partir de projections climatiques CMIP6 et de réanalyses ERA5. Mes expériences chez Bridge Bank Group, à l\'IFREMER et chez Orange Digital Academy m\'ont appris à livrer des outils fiables, utilisés sur des données réelles. Je cherche aujourd\'hui un stage de fin d\'études pour concevoir des modèles d\'IA et les amener jusqu\'en production.',
+  cvFile: 'JuniorBINI_CV_DS.pdf',
+  stats: [
+    { value: '3', label: 'expériences pro' },
+    { value: '12+', label: 'projets réalisés' },
+    { value: '2', label: 'diplômes en cours' },
+    { value: '2', label: 'podiums hackathon' }
+  ],
   socials: {
     github: 'https://github.com/j4niro',
     linkedin: 'https://www.linkedin.com/in/junior-bini-9463372a2/',
@@ -39,12 +46,13 @@ export const EDUCATION: EducationItem[] = [
     location: 'Brest, France',
     details: [
       'Spécialisation 2025–26 : Développement Collaboratif de Logiciels',
-      'Spécialisation 2026–27 : Mathematical & Computational Engineering'
+      'Spécialisation 2026–27 : Mathematical & Computational Engineering, parcours Image et Apprentissage',
+      'Cours suivis : Machine Learning · Deep Learning · Stochastic Modelling and Analysis · Numerical Methods'
     ]
   },
   {
     period: '2024 - 2027',
-    degree: 'Master en Systèmes d\'Information et Génie Logiciel (double diplôme)',
+    degree: 'Master Systèmes d\'Information et Génie Logiciel (double diplôme)',
     school: 'ESATIC',
     location: 'Abidjan, Côte d\'Ivoire'
   },
@@ -58,97 +66,146 @@ export const EDUCATION: EducationItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    role: 'Projet de recherche : prédiction des débits de rivières bretonnes',
+    company: 'IMT Atlantique / RIKEN (Japon)',
+    type: 'Recherche',
+    period: 'Depuis sept. 2026',
+    location: 'Brest, France',
+    current: true,
+    highlights: [
+      'Anticipation de l\'évolution des débits d\'ici 2100 selon plusieurs scénarios climatiques.',
+      'Traitement et harmonisation de données hétérogènes : projections climatiques CMIP6, réanalyses météo ERA5, débits observés HydroPortail.',
+      'Calibration sur les bassins bretons de modèles de machine learning développés au RIKEN, puis simulations prospectives.'
+    ],
+    technologies: ['Python', 'Machine Learning', 'CMIP6', 'ERA5', 'HydroPortail']
+  },
+  {
     role: 'Stagiaire Développeur Logiciel',
     company: 'Bridge Bank Group',
     type: 'Stage',
-    period: 'Mai - Sept. 2026 · 4 mois',
+    period: 'Mai à sept. 2026 · 4 mois',
     location: 'Département Architecture et Solutions',
-    context: 'Fiabiliser et monitorer les performances des API internes critiques de la banque.',
-    action:
-      'Développement d\'une application de test de performance des API internes (concurrent, sequentiel, stress, sécurité) avec tableau de bord temps réel (latence, throughput, taux d\'erreur).',
-    result: 'Outil opérationnel identifiant les goulots d\'étranglement avant mise en production.',
+    highlights: [
+      'Développement d\'une application web de test de performance et de sécurité des API internes de la banque, pour valider leur tenue en charge et détecter leurs vulnérabilités avant la mise en production.',
+      'Suivi en temps réel, analyse et recommandations après chaque test pour identifier les goulots d\'étranglement.'
+    ],
     technologies: ['Angular', 'FastAPI', 'Python', 'TypeScript']
   },
   {
     role: 'Développeur Logiciel',
-    company: 'IFREMER - Projet KOSMOS',
+    company: 'IFREMER · Projet KOSMOS',
     type: 'Projet',
-    period: 'Sept. - Déc. 2025 · 3 mois',
-    location: 'Logiciel d\'analyse de données vidéo sous-marines',
-    context: 'Faciliter l\'analyse de vidéos sous-marines issues de campagnes océanographiques.',
-    action:
-      'Développement d\'un logiciel d\'analyse vidéo (Python PyQt) et documentation technique pour une prise en main autonome.',
-    result: 'Outil livré conforme aux exigences, réduisant significativement le temps d\'analyse manuel.',
-    technologies: ['Python', 'Qt']
+    period: 'Sept. à déc. 2025 · 3 mois',
+    location: 'Brest, France',
+    highlights: [
+      'Développement d\'un logiciel d\'analyse vidéo pour le dérushage des vidéos sous-marines des campagnes océanographiques KOSMOS.',
+      'Outil documenté et livré conforme aux exigences, qui réduit significativement le temps d\'analyse manuelle.'
+    ],
+    technologies: ['Python', 'Qt', 'OpenCV']
   },
   {
     role: 'Stagiaire Développeur Logiciel',
     company: 'Orange Digital Academy',
     type: 'Stage',
-    period: 'Avr. - Sept. 2024 · 6 mois',
-    location: 'Application de suivi en temps réel de la consommation énergétique des sites techniques',
-    context: 'Absence de visibilité en temps réel sur la consommation énergétique des infrastructures.',
-    action:
-      'Développement d\'une application de suivi en temps réel (collecte, traitement et visualisation des données) avec déploiement CI/CD.',
-    result: 'Amélioration mesurable de la précision et de la réactivité du suivi de consommation énergétique.',
+    period: 'Avr. à sept. 2024 · 6 mois',
+    location: 'Abidjan, Côte d\'Ivoire',
+    highlights: [
+      'Application de suivi en temps réel de la consommation énergétique des sites techniques : collecte, traitement et visualisation des données.',
+      'Mise en place d\'un pipeline de déploiement continu (CI/CD).'
+    ],
     technologies: ['Python', 'React JS', 'Flutter', 'Figma']
   }
 ];
 
 export const SKILLS: SkillCategory[] = [
   {
-    category: 'Front-end',
-    icon: '',
-    skills: ['Angular', 'ReactJS', 'TypeScript', 'JavaScript', 'HTML/CSS']
-  },
-  {
-    category: 'Back-end & API',
-    icon: '',
-    skills: ['Node.js', 'FastAPI', 'Python', 'Java', 'APIs REST', 'SQL', 'PHP']
-  },
-  {
     category: 'Data Science & IA',
-    icon: '',
-    skills: ['Python', 'NumPy', 'Pandas', 'Jupyter Notebook', 'Machine Learning']
+    icon: 'fa-solid fa-brain',
+    skills: ['Python', 'NumPy', 'Pandas', 'PyTorch', 'Julia', 'Jupyter', 'Machine Learning']
   },
   {
-    category: 'Mobile & Desktop',
-    icon: '',
-    skills: ['Flutter', 'Qt']
+    category: 'Deep Learning',
+    icon: 'fa-solid fa-diagram-project',
+    skills: ['CNN', 'RNN / LSTM', 'U-Net', 'VAE', 'GAN']
   },
   {
-    category: 'Bases de données',
-    icon: '',
-    skills: ['SQL', 'MySQL','NoSQL']
+    category: 'Statistiques',
+    icon: 'fa-solid fa-chart-line',
+    skills: ['Processus stochastiques', 'Valeurs extrêmes (GEV)', 'Maximum de vraisemblance', 'Méthodes numériques']
+  },
+  {
+    category: 'Données climatiques',
+    icon: 'fa-solid fa-cloud-sun-rain',
+    skills: ['ERA5', 'CMIP6', 'Scénarios SSP', 'WeatherBench', 'HydroPortail']
+  },
+  {
+    category: 'Développement',
+    icon: 'fa-solid fa-code',
+    skills: ['SQL', 'FastAPI', 'APIs REST', 'Java', 'TypeScript', 'React', 'Angular', 'Qt']
   },
   {
     category: 'DevOps & Outils',
-    icon: '',
-    skills: ['Git', 'GitHub','Gitlab', 'Docker', 'CI/CD', 'Figma']
+    icon: 'fa-solid fa-gears',
+    skills: ['Git', 'GitHub', 'GitLab', 'Docker', 'CI/CD', 'Tests unitaires']
   },
   {
     category: 'Langues',
-    icon: '',
+    icon: 'fa-solid fa-language',
     skills: ['Français (natif)', 'Anglais (professionnel)']
   },
   {
     category: 'Savoir-être',
-    icon: '',
-    skills: [
-      'Communication écrite et orale',
-      'Esprit d\'équipe',
-      'Gestion de projet',
-      'Gestion du stress',
-      'Créativité',
-      'Prise de parole en public',
-      'Autonomie',
-      'Esprit critique'
-    ]
+    icon: 'fa-solid fa-people-group',
+    skills: ['Esprit d\'équipe', 'Autonomie', 'Esprit critique', 'Gestion de projet', 'Prise de parole en public']
   }
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
+    kind: 'data',
+    featured: true,
+    title: 'Prédiction des débits de rivières bretonnes à l\'horizon 2100',
+    category: 'Recherche · Machine Learning · Climat',
+    period: 'Depuis sept. 2026',
+    context: 'IMT Atlantique / RIKEN (Japon)',
+    description:
+      'Harmonisation de projections climatiques CMIP6, de réanalyses ERA5 et de débits observés HydroPortail, puis calibration sur les bassins bretons de modèles de machine learning développés au RIKEN pour simuler l\'évolution des débits selon plusieurs scénarios climatiques.',
+    technologies: ['Python', 'Machine Learning', 'CMIP6', 'ERA5']
+  },
+  {
+    kind: 'data',
+    featured: true,
+    title: 'Prévision météo par deep learning · WeatherBench',
+    category: 'Deep Learning',
+    period: '2026',
+    context: 'IMT Atlantique · Projet Deep Learning',
+    description:
+      'Reproduction du benchmark WeatherBench sur les réanalyses ERA5 et étude de l\'effet de la résolution spatiale sur la qualité des prévisions, en complément de variantes d\'architecture U-Net.',
+    technologies: ['Python', 'PyTorch', 'U-Net', 'ERA5']
+  },
+  {
+    kind: 'data',
+    featured: true,
+    title: 'Vagues de chaleur à Brest : analyse et projections jusqu\'en 2100',
+    category: 'Statistiques · Valeurs extrêmes',
+    period: '2026',
+    context: 'IMT Atlantique · Projet Processus Stochastiques',
+    description:
+      'Détection des vagues de chaleur sur les données ERA5 de 1940 à 2025, puis modélisation des températures extrêmes annuelles par une loi GEV dépendant du CO₂, ajustée par maximum de vraisemblance. Prévisions probabilistes des températures maximales et minimales jusqu\'en 2100 selon trois scénarios SSP.',
+    technologies: ['Python', 'GEV', 'Maximum de vraisemblance', 'ERA5']
+  },
+  {
+    kind: 'data',
+    title: 'Classification binaire : détection de spam et prédiction du diabète',
+    category: 'Machine Learning',
+    period: '2026',
+    context: 'IMT Atlantique · Projet Machine Learning',
+    description:
+      'Pipeline de classification sur deux jeux de données, Spambase (équilibré) et Diabetes Health Indicators (déséquilibré, environ 250 000 lignes), avec code modulaire, tests unitaires et versionnage Git en équipe.',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Git']
+  },
+  {
+    kind: 'dev',
     title: 'Application de test de performance des API internes critiques de la banque',
     category: 'Full Stack · DevOps',
     period: 'Mai - Sept. 2026',
@@ -158,6 +215,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Angular', 'FastAPI', 'Python', 'TypeScript']
   },
   {
+    kind: 'dev',
     title: 'Logiciel d\'analyse de vidéos sous-marines - KOSMOS',
     category: 'Software Engineering · Recherche',
     period: 'Sept. - Déc. 2025',
@@ -167,41 +225,37 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Python', 'PyQt', 'OpenCV'],
     githubUrl: 'https://github.com/sohaibelkarmi/Projet-KOSMOS/tree/main'
   },
-      {
-    title : 'Application de visualisation des anomalies de températures',
-    category :'Web Development',
+  {
+    kind: 'data',
+    title: 'Application de visualisation des anomalies de températures',
+    category :'Data Visualisation · Web',
     period : '',
     context :'IMT Atlantique - UE ISI 2025-2026',
     description:'Projet réalisé dans le cadre de l\'UE ISI 2025-2026 à IMT Atlantique. L\'application permet de visualiser les anomalies de température à la surface du globe entre 1880 et 2025, à partir des données NASA GISTEMP fournies par l\'enseignant au format tempanomaly_4x4grid.json.',
     technologies : [ 'ReactJS', 'TypeScript', 'Redux' ],
     githubUrl : 'https://github.com/j4niro/BigEyes'
   },
-  /*{
-    title : '',
-    category :'',
-    period : '',
-    context :'IMT Atlantique - UE CONC 2025-2026',
-    description:'',
-    technologies : ['Java']
-  },*/
   {
-    title : 'Contribution à un logiciel libre - ARSMEDICATECH',
+    kind: 'dev',
+    title: 'Contribution à un logiciel libre - ARSMEDICATECH',
     category :'Full Stack · Software Engineering',
     period : '',
     context :'IMT Atlantique - UE IDL 2025-2026',
-    description:'ArsMedicaTech est une application web de gestion médicale destinée aux cabinets médicaux, cliniques, hôpitaux et aux patients.Elle permet de dématérialiser et de gérer les dossiers des patients, d’optimiser les rendez-vous et plannings, de visualiser et analyser les données médicales, d’aider au diagnostic grâce à des modules d’intelligence artificielle.',
+    description:'ArsMedicaTech est une application web de gestion médicale destinée aux cabinets médicaux, cliniques, hôpitaux et aux patients. Elle permet de dématérialiser et de gérer les dossiers des patients, d’optimiser les rendez-vous et plannings, de visualiser et analyser les données médicales, d’aider au diagnostic grâce à des modules d’intelligence artificielle.',
     technologies : ['ReactJS', 'TypeScript', 'Docker'],
     githubUrl : 'https://github.com/ArsMedicaTech/arsmedicatech-frontend/pull/11'
   },
   {
-    title : 'Modélisation du réseau de PETRI',
+    kind: 'dev',
+    title: 'Modélisation du réseau de PETRI',
     category :'Software Engineering · Modélisation Mathématique',
     period : '',
     context :'IMT Atlantique - UE MAPD 2025-2026',
-    description:'Un réseau de Petri est un modèle mathématique servant à représenter divers systèmes (infor-matiques, industriels. . .). Il permet de modéliser et de vérifier le comportement dynamique des systèmes à événements discrets comme les systèmes manufacturiers, les systèmes de télécommunications ou les réseaux de transport.',
+    description:'Un réseau de Petri est un modèle mathématique servant à représenter divers systèmes (informatiques, industriels. . .). Il permet de modéliser et de vérifier le comportement dynamique des systèmes à événements discrets comme les systèmes manufacturiers, les systèmes de télécommunications ou les réseaux de transport.',
     technologies : ['Java']
   },
   {
+    kind: 'dev',
     title: 'Application de suivi en temps réel de la consommation énergétique',
     category: 'Full Stack · IoT',
     period: 'Avr. - Sept. 2024',
@@ -211,6 +265,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Python', 'React JS', 'Flutter', 'Figma']
   },
   {
+    kind: 'data',
     title: 'Sign to Speech - Traduction de la langue des signes ivoirienne',
     category: 'IA · Machine Learning',
     period: 'En cours',
@@ -220,6 +275,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Machine Learning', 'Python', 'React JS']
   },
   {
+    kind: 'dev',
     title: 'Valorisation du secteur vivrier en Côte d\'Ivoire',
     category: 'Développement Web (Projet académique - APP3)',
     period: 'ESATIC',
@@ -229,6 +285,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['HTML', 'CSS', 'JavaScript']
   },
   {
+    kind: 'dev',
     title: 'Système d\'enchères en ligne sécurisé',
     category: 'Développement Web (Projet académique - APP2)',
     period: 'ESATIC',
@@ -238,6 +295,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['PHP', 'JavaScript', 'MySQL']
   },
   {
+    kind: 'dev',
     title: 'Valorisation du système éducatif en Côte d\'Ivoire',
     category: 'Développement Web (Projet académique - APP1)',
     period: 'ESATIC',
@@ -253,7 +311,7 @@ export const PROJECTS: ProjectItem[] = [
 export const PROJECT_VIDEOS: ProjectVideo[] = [
   {
     title: 'Application de test de performance des API internes critiques',
-    description: 'Démonstration du tableau de bord temps réel (latence, throughput, taux d\'erreur) — Bridge Bank Group.',
+    description: 'Démonstration de l\'outil de test de performance et de sécurité des API — Bridge Bank Group.',
     technologies: ['Angular', 'FastAPI'],
     thumbnailPlaceholder: 'BBG',
     videoUrl: '/assets/videos/vid_apitester.mp4'

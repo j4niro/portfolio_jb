@@ -1,13 +1,19 @@
 <footer class="footer">
   <div class="footer-inner">
-    <span class="footer-follow"> Suivez-moi !</span>
+    <div class="footer-brand">
+      <span class="brand-mark">JB</span>
+      <div>
+        <p class="footer-name">{{ profile.firstName }} {{ profile.lastName }}</p>
+        <p class="footer-role">{{ profile.title }}</p>
+      </div>
+    </div>
 
     <div class="footer-socials">
-      <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener">GitHub</a>
-      <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener">LinkedIn</a>
-      <a [href]="profile.socials.email">Email</a>
+      <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a [href]="profile.socials.email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
     </div>
   </div>
 
-  <p class="footer-copy">{{ profile.displayName }} © {{ year }}</p>
+  <p class="footer-copy">© {{ year }} {{ profile.displayName }} · Conçu et développé avec Angular & three.js</p>
 </footer>

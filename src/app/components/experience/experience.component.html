@@ -1,32 +1,37 @@
 <section id="experience" class="section">
-  <div appReveal>
-    <span class="section-tag">Expérience</span>
-    <h2 class="section-title">Expériences professionnelles</h2>
-    <p class="section-subtitle"></p>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="02">Expérience</span>
+    <h2 class="section-title">Expériences <em>professionnelles</em></h2>
+    <p class="section-subtitle">De la recherche appliquée au climat jusqu'aux outils logiciels en production.</p>
   </div>
 
-  <div class="exp-list">
-    <article class="exp-card card" *ngFor="let exp of experiences; let i = index" appReveal [revealDelay]="i * 100">
-      <header class="exp-head">
-        <div>
-          <h3 class="exp-role">{{ exp.role }}</h3>
-          <p class="exp-company">{{ exp.company }} <span class="exp-type">· {{ exp.type }}</span></p>
-        </div>
-        <div class="exp-period">
-          <span>{{ exp.period }}</span>
-          <span class="exp-location">{{ exp.location }}</span>
-        </div>
-      </header>
-
-      <div class="exp-body">
-        <p><strong>Contexte :</strong> {{ exp.context }}</p>
-        <p><strong>Action :</strong> {{ exp.action }}</p>
-        <p><strong>Résultat :</strong> {{ exp.result }}</p>
+  <ol class="exp-list">
+    <li class="exp-row" *ngFor="let exp of experiences; let i = index">
+      <div class="exp-rail" aria-hidden="true">
+        <span class="exp-dot" [class.live]="exp.current"></span>
       </div>
 
-      <div class="exp-tech">
-        <span class="badge" *ngFor="let tech of exp.technologies">{{ tech }}</span>
-      </div>
-    </article>
-  </div>
+      <article class="exp-card card" appTilt [tiltMax]="4" appReveal revealEffect="flip" [revealDelay]="i * 60">
+        <header class="exp-head depth-1">
+          <div>
+            <p class="exp-period">
+              <span class="live-badge" *ngIf="exp.current"><span class="pulse-dot"></span> En cours</span>
+              {{ exp.period }}
+            </p>
+            <h3 class="exp-role">{{ exp.role }}</h3>
+            <p class="exp-company">{{ exp.company }} <span class="exp-type">{{ exp.type }}</span></p>
+          </div>
+          <span class="exp-location"><i class="fa-solid fa-location-dot"></i> {{ exp.location }}</span>
+        </header>
+
+        <ul class="exp-body">
+          <li *ngFor="let h of exp.highlights">{{ h }}</li>
+        </ul>
+
+        <div class="exp-tech">
+          <span class="badge" *ngFor="let tech of exp.technologies">{{ tech }}</span>
+        </div>
+      </article>
+    </li>
+  </ol>
 </section>

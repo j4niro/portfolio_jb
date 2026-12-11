@@ -15,17 +15,26 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #0a0a0a;
-  background: var(--gradient-accent);
-  -webkit-text-fill-color: initial;
   padding: 5px 12px;
   border-radius: 999px;
   background: linear-gradient(135deg, #a78bfa, #2dd9c2);
-  margin-bottom: 14px;
+}
+
+.cert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cert-seal {
+  font-size: 1.3rem;
+  color: rgba(196, 181, 253, 0.35);
 }
 
 .cert-title {
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
 }

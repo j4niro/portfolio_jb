@@ -1,17 +1,15 @@
 <section id="project-videos" class="section">
-  <div appReveal>
-    <span class="section-tag">Démonstrations</span>
-    <h2 class="section-title">Project Videos</h2>
-    <p class="section-subtitle">
-      Démonstrations vidéo de mes projets clés.
-    </p>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="06">Démonstrations</span>
+    <h2 class="section-title">Projets <em>en action</em></h2>
+    <p class="section-subtitle">Démonstrations vidéo de mes projets clés.</p>
   </div>
 
   <div class="videos-grid">
-    <article class="video-card card" *ngFor="let video of videos; let i = index" appReveal [revealDelay]="(i % 3) * 90">
-      <button class="video-thumb" (click)="open(video)" [class.disabled]="!video.videoUrl">
+    <article class="video-card card" *ngFor="let video of videos; let i = index" appTilt appReveal revealEffect="flip" [revealDelay]="(i % 3) * 90">
+      <button type="button" class="video-thumb" (click)="open(video)" [class.disabled]="!video.videoUrl" [disabled]="!video.videoUrl" [attr.aria-label]="'Lire la vidéo : ' + video.title">
         <span class="thumb-label">{{ video.thumbnailPlaceholder }}</span>
-        <span class="play-btn">
+        <span class="play-btn depth-2" *ngIf="video.videoUrl">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </span>
         <span class="thumb-hint" *ngIf="!video.videoUrl">Vidéo à venir</span>
@@ -28,9 +26,9 @@
     </article>
   </div>
 
-  <div class="video-modal" *ngIf="activeVideo" (click)="close()">
+  <div class="video-modal" *ngIf="activeVideo" (click)="close()" role="dialog" aria-modal="true" [attr.aria-label]="activeVideo.title">
     <div class="video-modal-inner" (click)="$event.stopPropagation()">
-      <button class="video-modal-close" (click)="close()">✕</button>
+      <button type="button" class="video-modal-close" (click)="close()" aria-label="Fermer la vidéo"><i class="fa-solid fa-xmark"></i></button>
 
       <video
         *ngIf="activeVideo.videoUrl && isLocalVideo(activeVideo.videoUrl)"

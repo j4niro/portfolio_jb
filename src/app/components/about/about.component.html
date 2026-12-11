@@ -1,20 +1,20 @@
 <section id="about" class="section about">
-  <div appReveal>
-    <span class="section-tag">À propos</span>
-    <h2 class="section-title">Qui je suis</h2>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="01">À propos</span>
+    <h2 class="section-title">Entre ingénierie logicielle<br>et <em>machine learning</em></h2>
   </div>
 
   <div class="about-grid">
-    <p class="about-text" appReveal [revealDelay]="100">{{ profile.about }}</p>
+    <p class="about-text" appReveal revealEffect="left" [revealDelay]="100">{{ profile.about }}</p>
 
-    <div class="about-highlights" appReveal [revealDelay]="200">
-      <div class="highlight-item" *ngFor="let item of highlights">
-        <i class="highlight-icon" [class]="item.icon" aria-hidden="true"></i>
-        <div>
+    <ul class="about-highlights">
+      <li class="highlight-item card" *ngFor="let item of highlights; let i = index" appTilt appReveal revealEffect="right" [revealDelay]="150 + i * 80">
+        <span class="highlight-icon depth-1"><i [class]="item.icon" aria-hidden="true"></i></span>
+        <div class="depth-1">
           <p class="highlight-label">{{ item.label }}</p>
           <p class="highlight-value">{{ item.value }}</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>

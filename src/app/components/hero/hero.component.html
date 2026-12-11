@@ -1,53 +1,48 @@
 <section id="hero" class="hero">
-  <div class="hero-glow"></div>
-
   <div class="hero-inner">
-    <div class="hero-text" appReveal>
-      <p class="hero-eyebrow">Bonjour, je suis</p>
-      <h1 class="hero-name">{{ profile.firstName }} <span>{{ profile.lastName }}</span></h1>
-      <h2 class="hero-title">{{ profile.title }}</h2>
+    <div class="hero-text">
+      <a href="#contact" class="hero-status" appReveal>
+        <span class="pulse-dot"></span>
+        <span>Disponible · {{ profile.availability }}</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
 
-      <p class="hero-summary">{{ profile.summary }}</p>
+      <h1 class="hero-name" appReveal [revealDelay]="80">
+        <span class="line">{{ profile.firstName }}</span>
+        <span class="line accent">{{ profile.lastName }}</span>
+      </h1>
 
-      <div class="hero-meta">
+      <p class="hero-title" appReveal [revealDelay]="160">{{ profile.title }}</p>
+
+      <p class="hero-summary" appReveal [revealDelay]="240">{{ profile.summary }}</p>
+
+      <div class="hero-actions" appReveal [revealDelay]="320">
+        <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-cube"></i> Voir mes projets</a>
+        <a class="btn btn-ghost" href="/assets/cv/{{ profile.cvFile }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> CV (PDF)</a>
+      </div>
+
+      <div class="hero-meta" appReveal [revealDelay]="400">
         <span><i class="fa-solid fa-location-dot"></i> {{ profile.location }}</span>
-        <span><i class="fa-solid fa-envelope"></i> {{ profile.email }}</span>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/assets/cv/{{ profile.cvFile }}" download><i class="fa-solid fa-download"></i> Télécharger le CV</a>
-        <a class="btn btn-ghost" href="#experience">Voir mon parcours</a>
-      </div>
-
-      <div class="hero-socials">
-        <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a [href]="profile.socials.email"><i class="fa-solid fa-envelope"></i> Email</a>
+        <a [href]="profile.socials.email"><i class="fa-solid fa-envelope"></i> {{ profile.email }}</a>
+        <a *ngIf="profile.socials.github" [href]="profile.socials.github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a *ngIf="profile.socials.linkedin" [href]="profile.socials.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       </div>
     </div>
 
-    <div class="hero-visual" appReveal [revealDelay]="150">
-      <div class="avatar-frame">
-        <ng-container *ngIf="!profile.photo">
-          <div class="avatar-placeholder initials">
-            <span>{{ profile.firstName.charAt(0) }}{{ profile.lastName.charAt(0) }}</span>
-          </div>
-        </ng-container>
-        <ng-container *ngIf="profile.photo">
-          <div class="avatar-placeholder photo">
-            <img [src]="profile.photo" [alt]="profile.displayName || (profile.firstName + ' ' + profile.lastName)">
-          </div>
-        </ng-container>
-      </div>
-
-      <div class="floating-card card-1">
-        <span class="dot"></span> Recherche alternance - Sept. 2026
-      </div>
-      <div class="floating-card card-2">
-        Fullstack · Data · IA · Freelance
-      </div>
+    <div class="hero-visual" appReveal revealEffect="zoom" [revealDelay]="200">
+      <app-hero-orb></app-hero-orb>
+      <span class="chip" *ngFor="let chip of chips" [ngClass]="chip.pos"><i [class]="chip.icon"></i> {{ chip.label }}</span>
     </div>
   </div>
 
-  <div class="hero-banner">{{ profile.tagline }}</div>
+  <dl class="hero-stats" appReveal [revealDelay]="450">
+    <div class="stat" *ngFor="let stat of profile.stats">
+      <dt>{{ stat.value }}</dt>
+      <dd>{{ stat.label }}</dd>
+    </div>
+  </dl>
+
+  <a href="#about" class="scroll-cue" aria-label="Défiler vers la suite">
+    <span class="mouse"><span class="wheel"></span></span>
+  </a>
 </section>

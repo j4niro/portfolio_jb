@@ -12,10 +12,9 @@ export interface ExperienceItem {
   type: string;
   period: string;
   location: string;
-  context: string;
-  action: string;
-  result: string;
+  highlights: string[];
   technologies: string[];
+  current?: boolean;
 }
 
 export interface SkillCategory {
@@ -24,7 +23,11 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export type ProjectKind = 'data' | 'dev';
+
 export interface ProjectItem {
+  kind: ProjectKind;
+  featured?: boolean;
   title: string;
   category: string;
   period: string;

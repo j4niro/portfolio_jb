@@ -1,33 +1,51 @@
 <section id="projects" class="section">
-  <div appReveal>
-    <span class="section-tag">Projets</span>
-    <h2 class="section-title">Projets & réalisations</h2>
-    <p class="section-subtitle">Projets professionnels et académiques, du prototype web aux applications de production.</p>
+  <div class="section-head head-row">
+    <div appReveal>
+      <span class="section-tag" data-index="03">Projets</span>
+      <h2 class="section-title">Projets & <em>réalisations</em></h2>
+      <p class="section-subtitle">Recherche, deep learning, statistiques et applications logicielles livrées.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filtrer les projets" appReveal [revealDelay]="100">
+      <button *ngFor="let f of filters" type="button" role="tab" class="filter"
+              [class.active]="active === f.id" [attr.aria-selected]="active === f.id" (click)="setFilter(f.id)">
+        <i [class]="f.icon"></i> {{ f.label }} <span class="count">{{ count(f.id) }}</span>
+      </button>
+    </div>
   </div>
 
   <div class="projects-grid">
-    <article class="project-card card" *ngFor="let project of projects; let i = index" appReveal [revealDelay]="(i % 3) * 90">
-      <div class="project-thumb">
-        <span>{{ project.category.charAt(0) }}</span>
+    <article class="project-card card" *ngFor="let project of visible; let i = index; trackBy: trackByTitle"
+             [class.featured]="project.featured" appTilt appReveal revealEffect="flip" [revealDelay]="(i % 3) * 80">
+      <div class="project-thumb" [class.data]="project.kind === 'data'">
+        <span class="thumb-grid" aria-hidden="true"></span>
+        <span class="thumb-icon depth-2"><i [class]="icon(project)"></i></span>
+        <span class="thumb-kind depth-1">{{ project.kind === 'data' ? 'Data & IA' : 'Dev' }}</span>
+        <span class="thumb-star depth-1" *ngIf="project.featured"><i class="fa-solid fa-star"></i> À la une</span>
       </div>
 
       <div class="project-body">
         <span class="project-category">{{ project.category }}</span>
         <h3 class="project-title">{{ project.title }}</h3>
-        <p class="project-context">{{ project.context }} <span *ngIf="project.period">· {{ project.period }}</span></p>
+        <p class="project-context">{{ project.context }}<span *ngIf="project.period"> · {{ project.period }}</span></p>
         <p class="project-desc">{{ project.description }}</p>
 
         <div class="project-tech">
           <span class="badge" *ngFor="let tech of project.technologies">{{ tech }}</span>
         </div>
 
-        <div class="project-links">
-          <a class="btn btn-ghost" *ngIf="project.githubUrl; else noGithub" [href]="project.githubUrl" target="_blank" rel="noopener">GitHub</a>
-          <ng-template #noGithub><span class="link-placeholder">Code privé / non public</span></ng-template>
-
-          <a class="btn btn-ghost" *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" rel="noopener">Live Demo</a>
+        <div class="project-links" *ngIf="project.githubUrl || project.demoUrl">
+          <a class="btn btn-ghost btn-sm" *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+          <a class="btn btn-ghost btn-sm" *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
         </div>
       </div>
     </article>
+  </div>
+
+  <div class="more" *ngIf="filtered.length > pageSize">
+    <button type="button" class="btn btn-ghost" (click)="expanded = !expanded" [attr.aria-expanded]="expanded">
+      <ng-container *ngIf="!expanded">Voir les {{ filtered.length - pageSize }} autres projets <i class="fa-solid fa-chevron-down"></i></ng-container>
+      <ng-container *ngIf="expanded">Réduire <i class="fa-solid fa-chevron-up"></i></ng-container>
+    </button>
   </div>
 </section>

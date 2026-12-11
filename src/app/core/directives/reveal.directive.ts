@@ -1,11 +1,18 @@
 import { AfterViewInit, Directive, ElementRef, Input, OnDestroy } from '@angular/core';
 
+export type RevealEffect = 'up' | 'flip' | 'zoom' | 'left' | 'right';
+
+/**
+ * Reveals an element in 3D when it scrolls into view.
+ * Effects are defined in styles.scss (`.reveal--*`).
+ */
 @Directive({
   selector: '[appReveal]',
   standalone: true
 })
 export class RevealDirective implements AfterViewInit, OnDestroy {
   @Input() revealDelay = 0;
+  @Input() revealEffect: RevealEffect = 'up';
 
   private observer?: IntersectionObserver;
 
@@ -13,8 +20,8 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const element = this.el.nativeElement;
-    element.classList.add('reveal');
-    element.style.transitionDelay = `${this.revealDelay}ms`;
+    element.classList.add('reveal', `reveal--${this.revealEffect}`);
+    element.style.setProperty('--reveal-delay', `${this.revealDelay}ms`);
 
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -25,7 +32,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
     this.observer.observe(element);

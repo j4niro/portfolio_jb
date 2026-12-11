@@ -1,11 +1,27 @@
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .skill-card {
-  padding: 26px;
+  padding: 24px;
+
+  &.wide {
+    grid-column: span 2;
+
+    @media (max-width: 600px) {
+      grid-column: auto;
+    }
+  }
 }
 
 .skill-head {
@@ -16,17 +32,24 @@
 
   h3 {
     font-size: 1.02rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-primary);
   }
 }
 
 .skill-icon {
-  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--accent-teal);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(45, 217, 194, 0.12));
+  border: 1px solid rgba(167, 139, 250, 0.25);
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }

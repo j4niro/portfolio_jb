@@ -1,14 +1,17 @@
 <section id="certifications" class="section">
-  <div appReveal>
-    <span class="section-tag">Certifications</span>
-    <h2 class="section-title">Certifications & formations complémentaires</h2>
-    <p class="section-subtitle">Une montée en compétence continue via IBM, Meta et ICDL, sur Coursera.</p>
+  <div class="section-head" appReveal>
+    <span class="section-tag" data-index="07">Certifications</span>
+    <h2 class="section-title">Certifications & <em>formations</em></h2>
+    <p class="section-subtitle">Une montée en compétence continue via IBM, Meta et ICDL.</p>
   </div>
 
   <div class="cert-grid">
-    <div class="cert-card card" *ngFor="let cert of certifications; let i = index" appReveal [revealDelay]="(i % 3) * 80">
-      <div class="cert-badge">{{ cert.issuer }}</div>
-      <h3 class="cert-title">{{ cert.title }}</h3>
+    <div class="cert-card card" *ngFor="let cert of certifications; let i = index" appTilt appReveal revealEffect="zoom" [revealDelay]="(i % 3) * 70">
+      <div class="cert-top depth-1">
+        <span class="cert-badge">{{ cert.issuer }}</span>
+        <i class="fa-solid fa-certificate cert-seal" aria-hidden="true"></i>
+      </div>
+      <h3 class="cert-title depth-1">{{ cert.title }}</h3>
       <p class="cert-domain">{{ cert.domain }}</p>
 
       <div class="cert-skills">
